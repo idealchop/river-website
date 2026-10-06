@@ -7,7 +7,7 @@ const refill = products.smartRefill;
 const laundry = products.laundry;
 const carwash = products.carwash;
 const gym = products.gym;
-const mobile = products.mobile;
+const barber = products.barber;
 ---
 
 <section id="products">
@@ -72,12 +72,17 @@ const mobile = products.mobile;
           <span class="go">{gym.cta} <span class="arrow">→</span></span>
         </div>
       </a>
-      <a href={mobile.href} class="glass hov prod p-wide reveal">
+      <a href={barber.href} class="glass hov prod p-sm reveal">
         <div class="body">
-          <div class="top"><h3>{mobile.name}</h3><span class="status soon">{mobile.status}</span></div>
-          <span class="dom">{mobile.domain}</span>
-          <p>{mobile.body}</p>
-          <span class="go">{mobile.cta} <span class="arrow">→</span></span>
+          <div class="top"><h3>{barber.name}</h3><span class="status soon">{barber.status}</span></div>
+          <span class="dom">{barber.domain}</span>
+          <p>{barber.body}</p>
+          <div class="chips">
+            {barber.chips.map((chip) => <span>{chip}</span>)}
+            {barber.aiChips.map((chip) => <span class="ai">{chip}</span>)}
+          </div>
+          <span class="bigico">{barber.icon}</span>
+          <span class="go">{barber.cta} <span class="arrow">→</span></span>
         </div>
       </a>
     </div>

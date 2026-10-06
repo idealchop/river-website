@@ -9,7 +9,11 @@ import { isPlaceholder } from "../../lib/placeholders";
       <div class="grid-bg"></div>
       <div style="position:relative">
         <span class="eyebrow aq"><b>{partner.eyebrowKicker}</b> {partner.eyebrow}</span>
-        <h2>{partner.titleLead}<br />{partner.titleMid} <span class="grad">{partner.titleAccent}</span></h2>
+        <h2>
+          {partner.titleLead}<br />{partner.titleMid}{
+            partner.titleAccent ? <span class="grad"> {partner.titleAccent}</span> : null
+          }
+        </h2>
         <p class="lead">{partner.lead}</p>
         <ul class="checks">
           {partner.checks.map((item) => <li>{item}</li>)}

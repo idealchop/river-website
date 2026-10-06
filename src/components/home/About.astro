@@ -1,9 +1,9 @@
 ---
-import { about } from "../../content/site";
-import { ic, P_CHECK } from "../../lib/icons";
+import { about, hero } from "../../content/site";
+import { ic, P_LOCK, P_SPARK, P_TRUCK } from "../../lib/icons";
 
-const check = ic(P_CHECK, "#a78bfa", 18);
-const checkAqua = ic(P_CHECK, "#5eead4", 18);
+const d = hero.dashboard;
+const link = hero.linkup;
 ---
 
 <section id="about">
@@ -13,30 +13,107 @@ const checkAqua = ic(P_CHECK, "#5eead4", 18);
         <span class="label">{about.label}</span>
         <h2>{about.titleLead}<br /><span class="grad">{about.titleAccent}</span></h2>
       </div>
-      <p class="lead">{about.lead}</p>
     </div>
-    <div class="two">
-      <div class="glass hov side card-pad reveal">
-        <span class="glow"></span>
-        <span class="card-k">{about.businessKicker}</span>
-        <h3 class="card-t">{about.businessTitle}</h3>
-        <p class="card-p">{about.businessBody}</p>
-        <ul>
-          {about.businessPoints.map((point) => (
-            <li><Fragment set:html={check} />{point}</li>
-          ))}
-        </ul>
-      </div>
-      <div class="glass hov side aq card-pad reveal">
-        <span class="glow"></span>
-        <span class="card-k">{about.customerKicker}</span>
-        <h3 class="card-t">{about.customerTitle}</h3>
-        <p class="card-p">{about.customerBody}</p>
-        <ul>
-          {about.customerPoints.map((point) => (
-            <li><Fragment set:html={checkAqua} />{point}</li>
-          ))}
-        </ul>
+    <div class="link-stage" id="river-mobile">
+      <div class="linkup">
+        {
+          hero.apps.map((app, index) => (
+            <input
+              class="prov-app"
+              type="radio"
+              name="hero-app"
+              id={app.id}
+              checked={index === 0}
+            />
+          ))
+        }
+        <div class="pole pole-cust">
+          <div class="pole-tag">Customer <em>online</em></div>
+          <div class="phone-ui">
+            <div class="phone-status"><b>9:41</b></div>
+            {
+              hero.apps.map((app) => (
+                <div class="cust-screen" data-app={app.id}>
+                  <div class="cust-hi">Hi, there</div>
+                  <div class="cust-search">Search shops</div>
+                  <div class="cust-card">
+                    <small>Send to the shop</small>
+                    <strong>{app.orderTitle}</strong>
+                    <span>A few taps · {app.label}</span>
+                  </div>
+                  <div class="cust-tiles">
+                    <span>Orders</span>
+                    <span>Shops</span>
+                    <span>Updates</span>
+                  </div>
+                </div>
+              ))
+            }
+            <div class="phone-nav" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+
+        <div class="conduit" aria-hidden="true">
+          <div class="send">
+            <span class="send-line"></span>
+            {
+              link.sent.map((text, index) => (
+                <span class="sent" style={`--i:${index}`}>{text}</span>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="pole pole-prov">
+          <div class="pole-tag">Your Business <em>online</em></div>
+          <div class="pole-body prov">
+            <div class="prov-top">
+              <i></i><i></i><i></i>
+              <span class="url"><Fragment set:html={ic(P_LOCK, "#666b98", 10)} />{d.url}</span>
+            </div>
+            <div class="prov-switch" role="radiogroup" aria-label={link.appsLabel}>
+              {hero.apps.map((app) => (
+                <label for={app.id}>{app.label}</label>
+              ))}
+            </div>
+            {
+              hero.apps.map((app) => (
+                <div class="prov-main" data-app={app.id}>
+                  <div class="prov-h">
+                    <div><b>{app.greeting}</b><span>{app.greetingSub}</span></div>
+                    <span class="status live">{app.ready}</span>
+                  </div>
+                  <div class="prov-order">
+                    <div class="hd">
+                      <span class="spark" set:html={ic(P_SPARK, "#fff", 12)}></span>
+                      {app.incoming}
+                      <em class={`st ${app.orderStatusClass}`}>{app.orderStatus}</em>
+                    </div>
+                    <strong>{app.orderTitle}</strong>
+                    <span>{app.orderMeta}</span>
+                  </div>
+                  <div class="prov-rider">
+                    <span class="av b"></span>
+                    <div><b>{app.who}</b><span>{app.whoRole}</span></div>
+                    <em class={`st ${app.statusClass}`}>{app.status}</em>
+                  </div>
+                  <div class="kpis">
+                    {app.kpis.map((kpi) => (
+                      <div class="kpi">
+                        {kpi.label}
+                        <div class="bar"><b style={`width:${kpi.bar}`}></b></div>
+                      </div>
+                    ))}
+                  </div>
+                  <div class="prov-note">
+                    <Fragment set:html={ic(P_TRUCK, "#5eead4", 13)} />
+                    {app.note}
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
       </div>
     </div>
   </div>

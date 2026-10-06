@@ -11,20 +11,22 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
     <a href="/" class="logo" aria-label="River home">
       <img src={seo.logoMark} alt={seo.logoMarkAlt} width="150" height="40" />
     </a>
-    <nav class="nav-links" aria-label="Primary">
-      {
-        nav.items.map((item) => (
-          <a
-            href={samePageHref(item.href, path)}
-            class:list={["badge" in item && item.badge ? "nav-brand" : undefined]}
-            aria-label={"badge" in item && item.badge ? `${item.label} ${item.badge}` : undefined}
-          >
-            {item.label}
-            {"badge" in item && item.badge ? <span class="nav-badge">{item.badge}</span> : null}
-          </a>
-        ))
-      }
-    </nav>
+    {
+      nav.items.length > 0 && (
+        <nav class="nav-links" aria-label="Primary">
+          {nav.items.map((item) => (
+            <a
+              href={samePageHref(item.href, path)}
+              class:list={["badge" in item && item.badge ? "nav-brand" : undefined]}
+              aria-label={"badge" in item && item.badge ? `${item.label} ${item.badge}` : undefined}
+            >
+              {item.label}
+              {"badge" in item && item.badge ? <span class="nav-badge">{item.badge}</span> : null}
+            </a>
+          ))}
+        </nav>
+      )
+    }
     <div class="nav-cta">
       <a href={samePageHref("/#partner", path)} class="btn btn-primary btn-sm">{nav.partner}</a>
       <button class="menu-btn" type="button" aria-label={nav.menuLabel} aria-expanded="false" aria-controls="mobile-nav">

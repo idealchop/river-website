@@ -80,7 +80,7 @@ h2{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.045em;margin:18px 0 18px;
 }
 
 /* Anchor targets clear the sticky navigation. */
-#about,#ai,#industries,#river-mobile,#products,#business,#how,#partner{scroll-margin-top:84px}
+#about,#connected,#ai,#industries,#river-mobile,#products,#business,#how,#partner{scroll-margin-top:84px}
 
 .menu-btn{cursor:pointer}
 .menu-btn:focus-visible,.btn:focus-visible,.nav-links a:focus-visible,.mobile-nav a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--violet-2);outline-offset:3px}
