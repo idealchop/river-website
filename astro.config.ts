@@ -6,6 +6,9 @@ export default defineConfig({
   site: siteUrl,
   integrations: [sitemap()],
   trailingSlash: "never",
+  redirects: {
+    "/apps": "/#apps",
+  },
   server: {
     host: true,
     port: 4321,

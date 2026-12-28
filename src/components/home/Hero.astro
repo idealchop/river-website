@@ -6,14 +6,21 @@ const path = Astro.url.pathname;
 ---
 
 <section class="hero">
-  <div class="aurora"></div>
-  <div class="grid-bg"></div>
-  <div class="stage" aria-hidden="true">
-    <div class="horizon"></div>
-    <div class="ring r1"></div><div class="orbit r1"></div>
-    <div class="ring r2"></div><div class="orbit r2"></div>
-    <div class="ring r3"></div>
-    <div class="hero-fade"></div>
+  <div class="hero-river" aria-hidden="true">
+    <svg viewBox="0 0 1440 820" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="river-band" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#14919B" stop-opacity=".16" />
+          <stop offset=".55" stop-color="#0D7377" stop-opacity=".28" />
+          <stop offset="1" stop-color="#095456" stop-opacity=".14" />
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="820" fill="#06282b" />
+      <path d="M-80 545 C 210 485, 430 615, 710 555 C 990 495, 1180 425, 1520 495 L 1520 615 C 1180 555, 990 625, 710 675 C 430 725, 210 615, -80 665 Z" fill="url(#river-band)" />
+      <path d="M-40 532 C 230 476, 450 602, 720 542 C 1000 482, 1190 416, 1500 482" fill="none" stroke="#9ee0dc" stroke-opacity=".2" stroke-width="1.5" stroke-linecap="round" />
+      <path class="river-splash" pathLength="1600" d="M-40 532 C 230 476, 450 602, 720 542 C 1000 482, 1190 416, 1500 482" fill="none" stroke="#d7f3f1" stroke-width="7" stroke-linecap="round" />
+      <path class="river-shine" pathLength="1600" d="M-40 532 C 230 476, 450 602, 720 542 C 1000 482, 1190 416, 1500 482" fill="none" stroke="#f4fffe" stroke-width="2.2" stroke-linecap="round" />
+    </svg>
   </div>
   <div class="wrap center">
     <h1 class="reveal"><span class="h1-line">{hero.titleLead}<br /><span class="g">{hero.titleAccent}</span></span></h1>

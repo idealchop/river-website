@@ -1,8 +1,5 @@
 ---
 import { company, journey } from "../../content/site";
-import { samePageHref } from "../../lib/links";
-
-const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
 <section class="cta">
@@ -14,7 +11,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
       </h2>
       <p class="lead">{journey.ctaLead}</p>
       <div class="btns">
-        <a href={samePageHref("/#partner", path)} class="btn btn-primary">{journey.ctaPartner} <span class="arrow">→</span></a>
+        <a href="/partner" class="btn btn-primary">{journey.ctaPartner} <span class="arrow">→</span></a>
         {
           company.followJourney.href ? (
             <a href={company.followJourney.href} class="btn btn-ghost" rel="noreferrer">

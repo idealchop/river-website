@@ -14,25 +14,35 @@ const legalLinks = footer.legalLinks ?? [
 <footer>
   <div class="wrap">
     <div class="f-grid">
-      <div>
+      <div class="f-brand">
         <a href="/" class="logo" aria-label="River home">
           <img src={seo.logoMark} alt={seo.logoMarkAlt} width="150" height="40" />
         </a>
-        <p style="margin-top:16px;max-width:320px">{footer.blurb}</p>
+        <p class="f-blurb">{footer.blurb}</p>
         <p class="f-motto grad">{company.motto}</p>
       </div>
+      <div class="f-cols">
       {
         footer.columns.map((column) => (
           <div>
             <h4>{column.title}</h4>
             <ul>
-              {column.links.map((link) => (
-                <li>
-                  <a href={samePageHref(link.href, path)} rel={isExternal(link.href) ? "noreferrer" : undefined}>
-                    {link.label}
-                  </a>
-                </li>
-              ))}
+              {column.links.map((link) => {
+                const soon = link.label.endsWith(" (coming soon)");
+                const name = soon ? link.label.replace(/ \(coming soon\)$/, "") : link.label;
+                return (
+                  <li>
+                    <a
+                      href={samePageHref(link.href, path)}
+                      rel={isExternal(link.href) ? "noreferrer" : undefined}
+                      aria-label={soon ? link.label : undefined}
+                    >
+                      {name}
+                      {soon ? <span class="f-soon">Coming soon</span> : null}
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ))
@@ -86,28 +96,11 @@ const legalLinks = footer.legalLinks ?? [
           }
         </ul>
       </div>
+      </div>
     </div>
     <div class="f-bottom">
-      <span>
-        © {company.copyrightYear} {company.legalName} · {
-          company.privacy.href ? (
-            <a href={company.privacy.href}>{isPlaceholder(company.privacy.label) ? "Privacy Policy" : company.privacy.label}</a>
-          ) : isPlaceholder(company.privacy.label) ? (
-            <span class="ph">{company.privacy.label}</span>
-          ) : (
-            company.privacy.label
-          )
-        } · {
-          company.terms.href ? (
-            <a href={company.terms.href}>{isPlaceholder(company.terms.label) ? "Terms of Use" : company.terms.label}</a>
-          ) : isPlaceholder(company.terms.label) ? (
-            <span class="ph">{company.terms.label}</span>
-          ) : (
-            company.terms.label
-          )
-        }
-      </span>
-      <span>{company.footerNote}</span>
+      <p>© {company.copyrightYear} {company.legalName}</p>
+      <p>{company.footerNote}</p>
     </div>
   </div>
 </footer>

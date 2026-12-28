@@ -1,0 +1,16 @@
+---
+import "../styles/home-page.css";
+import Base from "../layouts/Base.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import Partner from "../components/home/Partner.astro";
+import { seo } from "../content/site";
+---
+
+<Base title={seo.partner.title} description={seo.partner.description} path="/partner">
+  <Nav />
+  <main>
+    <Partner />
+  </main>
+  <Footer />
+</Base>

@@ -1,0 +1,36 @@
+---
+import { partnerFaqs } from "../../content/site";
+---
+
+<section id="faqs" class="faqs">
+  <div class="wrap">
+    <div class="center reveal">
+      <h2>
+        {partnerFaqs.titleLead}
+        {
+          partnerFaqs.titleAccent ? (
+            <>
+              <br />
+              <span class="grad">{partnerFaqs.titleAccent}</span>
+            </>
+          ) : null
+        }
+      </h2>
+    </div>
+    <div class="faq-list">
+      {
+        partnerFaqs.items.map((item) => (
+          <details class="glass faq reveal">
+            <summary>
+              <h3>{item.q}</h3>
+              <svg class="faq-chevron" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3.5 6L8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </summary>
+            <p>{item.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

@@ -1,5 +1,5 @@
 /** Inline icons ported from the approved mockup. */
-export function ic(path: string, color = "#c4b5fd", size = 16): string {
+export function ic(path: string, color = "#9ee0dc", size = 16): string {
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
 }
 

@@ -1,0 +1,218 @@
+---
+import "../../styles/apps-page.css";
+import { chooseApps, products } from "../../content/site";
+import { APPLE, PLAY } from "../../lib/icons";
+import { isExternal } from "../../lib/links";
+
+const productByKey = {
+  smartRefill: products.smartRefill,
+  laundry: products.laundry,
+  carwash: products.carwash,
+  gym: products.gym,
+  barber: products.barber,
+  shops: products.shops,
+};
+
+const logoBgById: Record<string, string> = {
+  "smart-refill": "#68c4d5",
+  laundry: "#3a2444",
+  carwash: "#6f839b",
+  gym: "#d7eef8",
+  barber: "#5a1520",
+  shops: "#6d3011",
+};
+
+const apps = chooseApps.apps.map((entry) => {
+  const product = productByKey[entry.product];
+  return {
+    id: entry.id,
+    name: entry.name,
+    chips: product.chips,
+    icon: entry.icon,
+    logoBg: logoBgById[entry.id] ?? "#0b0c22",
+    href: entry.href,
+    external: isExternal(entry.href),
+    use: entry.use,
+  };
+});
+
+const cards = [
+  ...apps.slice(-1).map((app) => ({ ...app, clone: true, active: false })),
+  ...apps.map((app, i) => ({ ...app, clone: false, active: i === 0 })),
+  ...apps.slice(0, 1).map((app) => ({ ...app, clone: true, active: false })),
+];
+---
+
+<section id="apps" class="apps-page">
+  <div class="aurora"></div>
+  <div class="wrap">
+    <div class="center reveal">
+      <h2>Choose Apps</h2>
+    </div>
+    <div class="apps-layout">
+      <div class="pick" data-pick data-count={apps.length}>
+        <button class="pick-arrow prev" type="button" aria-label="Previous apps">
+          <span aria-hidden="true">←</span>
+        </button>
+        <div class="pick-view">
+          <div class="pick-track">
+            {
+              cards.map((app) => (
+                <article
+                  class:list={["pick-card", "glass", { "is-active": app.active }]}
+                  aria-hidden={app.clone ? "true" : undefined}
+                >
+                  <div class="pick-brand">
+                    <div class="pick-logo" style={`--logo-bg:${app.logoBg}`}>
+                      <img class="pick-ico" src={app.icon} alt={`${app.name} logo`} width="1024" height="1024" />
+                    </div>
+                    <h3>
+                      <a
+                        class="pick-name"
+                        href={app.href}
+                        target={app.external ? "_blank" : undefined}
+                        rel={app.external ? "noreferrer" : undefined}
+                        tabindex={app.clone ? -1 : undefined}
+                      >
+                        {app.name}
+                      </a>
+                    </h3>
+                  </div>
+                  <div class="pick-copy">
+                    <h4>Features</h4>
+                    <ul class="app-chips">
+                      {app.chips.map((chip) => (
+                        <li>{chip}</li>
+                      ))}
+                    </ul>
+                    <h4>How it can be used</h4>
+                    <p>{app.use}</p>
+                    <div class="pick-actions">
+                      <div class="store-row">
+                        <span class="store-dl">
+                          <Fragment set:html={APPLE} />
+                          <span>
+                            <small>Download on the</small>
+                            <b>App Store</b>
+                          </span>
+                        </span>
+                        <span class="store-dl">
+                          <Fragment set:html={PLAY} />
+                          <span>
+                            <small>Get it on</small>
+                            <b>Google Play</b>
+                          </span>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+        <button class="pick-arrow next" type="button" aria-label="Next apps">
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const pick = document.querySelector<HTMLElement>("[data-pick]");
+  if (pick && pick.dataset.ready !== "1") {
+    pick.dataset.ready = "1";
+    const track = pick.querySelector<HTMLElement>(".pick-track");
+    const next = pick.querySelector<HTMLButtonElement>(".next");
+    const prev = pick.querySelector<HTMLButtonElement>(".prev");
+    const count = Number(pick.dataset.count || "0");
+    const view = pick.querySelector<HTMLElement>(".pick-view");
+    let index = 1;
+
+    const step = () => {
+      const card = track?.querySelector<HTMLElement>(".pick-card");
+      if (!track || !card) return 0;
+      const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
+      return card.getBoundingClientRect().width + gap;
+    };
+
+    const mark = () => {
+      track?.querySelectorAll<HTMLElement>(".pick-card").forEach((card, i) => {
+        card.classList.toggle("is-active", i === index);
+      });
+    };
+
+    const fitLogos = () => {
+      if (!track) return;
+      const compact = window.matchMedia("(max-width: 860px)").matches;
+      const stacked = window.matchMedia("(max-width: 560px)").matches;
+      track.querySelectorAll<HTMLElement>(".pick-card").forEach((card) => {
+        const brand = card.querySelector<HTMLElement>(".pick-brand");
+        const logo = card.querySelector<HTMLElement>(".pick-logo");
+        const copy = card.querySelector<HTMLElement>(".pick-copy");
+        if (brand) brand.style.width = compact ? "" : "340px";
+        if (!logo || !copy) return;
+        if (stacked) {
+          copy.style.minHeight = "";
+          copy.style.marginTop = "";
+          return;
+        }
+        copy.style.marginTop = brand ? getComputedStyle(brand).paddingTop : "";
+        copy.style.minHeight = `${logo.getBoundingClientRect().height}px`;
+      });
+    };
+
+    const render = (animate: boolean) => {
+      if (!track) return;
+      fitLogos();
+      const distance = step();
+      if (!distance) return;
+      const card = track.querySelector<HTMLElement>(".pick-card");
+      const viewWidth = view?.getBoundingClientRect().width ?? 0;
+      const cardWidth = card?.getBoundingClientRect().width ?? 0;
+      const offset = Math.max(0, (viewWidth - cardWidth) / 2);
+      view?.style.setProperty("--pick-fade", `${Math.round(offset)}px`);
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const motion = animate && !reduce;
+      track.classList.toggle("is-instant", !motion);
+      track.style.transition = motion ? "transform .45s cubic-bezier(.2,.7,.2,1)" : "none";
+      track.style.transform = `translateX(${offset - distance * index}px)`;
+      mark();
+    };
+
+    const settle = () => {
+      if (index > count) index = 1;
+      else if (index < 1) index = count;
+      else return;
+      render(false);
+    };
+
+    next?.addEventListener("click", () => {
+      index += 1;
+      render(true);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) settle();
+    });
+
+    prev?.addEventListener("click", () => {
+      index -= 1;
+      render(true);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) settle();
+    });
+
+    track?.addEventListener("transitionend", (event) => {
+      if (event.target !== track || event.propertyName !== "transform") return;
+      settle();
+    });
+
+    window.addEventListener("resize", () => {
+      if (index > count) index = 1;
+      if (index < 1) index = count;
+      render(false);
+    });
+
+    document.fonts?.ready.then(() => render(false));
+
+    render(false);
+  }
+</script>

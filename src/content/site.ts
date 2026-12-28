@@ -50,7 +50,7 @@ export const company = {
    * Leave href empty to hide the secondary CTA until a social channel is live.
    */
   followJourney: { href: "", label: "" },
-  footerNote: "Built in the Philippines 🇵🇭 · Founded 2025 · Starting in Metro Manila",
+  footerNote: "Built in the Philippines · Founded 2025 · Starting in Metro Manila",
   motto: "Innovation · Automation · Growth",
 };
 
@@ -60,11 +60,12 @@ export const links = {
   laundry: "https://mylaundry.ph",
   carwash: "https://mycarwash.ph",
   gym: "https://mygym.ph",
+  shops: "https://shops-ph--shopsph.asia-southeast1.hosted.app",
 };
 
 export const seo = {
   siteName: "River Apps",
-  themeColor: "#06071a",
+  themeColor: "#0D7377",
   ogImage: "/web-cover.png",
   ogImageAlt: "River Apps. Digitize. Connect. Grow.",
   ogImageWidth: 1920,
@@ -99,12 +100,80 @@ export const seo = {
     description:
       "Terms governing use of the River Apps marketing site and related River Tech Inc. products and services.",
   },
+  apps: {
+    title: "Choose Apps | River Apps",
+    description: "Choose a River app: Smart Refill, laundry, car wash, gym, barber, and retail.",
+  },
+  partner: {
+    title: "Bring your business online | River Apps",
+    description:
+      "Tell River Apps about your shop. Inquire for free — founding partner rates are shared during onboarding.",
+  },
 };
 
 export const nav = {
-  partner: "Partner with us",
-  menuLabel: "Menu",
+  choose: "Choose Apps",
+  chooseHref: "/#apps",
   items: [],
+};
+
+export const chooseApps = {
+  apps: [
+    {
+      id: "smart-refill",
+      product: "smartRefill" as const,
+      name: "Water Station",
+      icon: "/assets/logo-smart-refill.png",
+      href: links.smartRefill,
+      cta: "Open smartrefill.io",
+      use: "A water business uses it for orders, deliveries, riders, inventory, and water quality / TDS.",
+    },
+    {
+      id: "laundry",
+      product: "laundry" as const,
+      name: "Laundry Shop",
+      icon: "/assets/logo-laundry.png",
+      href: links.laundry,
+      cta: "Open mylaundry.ph",
+      use: "A laundry shop uses it for pickup & delivery, load tracking, and customer updates.",
+    },
+    {
+      id: "carwash",
+      product: "carwash" as const,
+      name: "Carwash & Detailing",
+      icon: "/assets/logo-carwash.png",
+      href: links.carwash,
+      cta: "Open mycarwash.ph",
+      use: "A carwash uses it for bookings, queues, and service tracking.",
+    },
+    {
+      id: "gym",
+      product: "gym" as const,
+      name: "Fitness Center",
+      icon: "/assets/logo-gym.png",
+      href: links.gym,
+      cta: "Open mygym.ph",
+      use: "A gym uses it for memberships, check-ins, and class schedules.",
+    },
+    {
+      id: "barber",
+      product: "barber" as const,
+      name: "Barbershop",
+      icon: "/assets/logo-barber.png",
+      href: "/partner",
+      cta: "Join the early list",
+      use: "A barbershop uses it for bookings, queues, and client updates.",
+    },
+    {
+      id: "shops",
+      product: "shops" as const,
+      name: "Retail Business",
+      icon: "/assets/logo-shops.png",
+      href: links.shops,
+      cta: "Open Shops.ph",
+      use: "A retail business uses it for inventory, barcode sales, online orders, and services.",
+    },
+  ],
 };
 
 export const footer = {
@@ -114,27 +183,19 @@ export const footer = {
     {
       title: "Businesses",
       links: [
-        { label: "Convenience", href: "/#connected" },
-        { label: "Partner with us", href: "/#partner" },
+        { label: "Choose Apps", href: "/#apps" },
+        { label: "Partner with us", href: "/partner" },
       ],
     },
     {
       title: "Products",
       links: [
-        { label: "Smart Refill", href: links.smartRefill },
-        { label: "Mylaundry.ph", href: links.laundry },
-        { label: "Mycarwash.ph", href: links.carwash },
-        { label: "MyGym.ph", href: links.gym },
-        { label: "Barbers", href: "/#partner" },
-        { label: "River for Business", href: links.workspace },
-      ],
-    },
-    {
-      title: "River Mobile",
-      links: [
-        { label: "For households", href: "/#river-mobile" },
-        { label: "App Store (coming soon)", href: "/#river-mobile" },
-        { label: "Google Play (coming soon)", href: "/#river-mobile" },
+        { label: "Water Station", href: links.smartRefill },
+        { label: "Laundry Shop", href: links.laundry },
+        { label: "Carwash & Detailing", href: links.carwash },
+        { label: "Fitness Center", href: links.gym },
+        { label: "Barbershop", href: "/partner" },
+        { label: "Retail Business", href: links.shops },
       ],
     },
   ],
@@ -151,28 +212,20 @@ export const hero = {
   titleAccent: "Connected to customers.",
   audiences: [
     {
-      label: "I'm Business",
+      label: "I own a business",
       body: "Put the shop online and stay connected to customers.",
-      cta: "Open River Apps",
-      href: links.workspace,
+      cta: "Choose Apps",
+      href: "/#apps",
       soon: false,
       icon: "/assets/icon-business-3d.png",
     },
     {
-      label: "Personal",
+      label: "I'm a customer",
       body: "Order from the local businesses you already use.",
       cta: "Meet River Mobile",
       href: "/#river-mobile",
       soon: false,
       icon: "/assets/icon-personal-3d.png",
-    },
-    {
-      label: "Driver",
-      body: "Deliver for the shops on River. Launching soon.",
-      cta: "Coming soon",
-      href: "",
-      soon: true,
-      icon: "/assets/icon-driver-3d.png",
     },
   ],
   linkup: {
@@ -401,7 +454,7 @@ export const about = {
 export const ai = {
   eyebrow: "Once you're online",
   titleLead: "Convenient for customers.",
-  titleAccent: "Connected to the shop.",
+  titleAccent: "Simplify for business owners.",
   lead: "The customer shows a QR. The provider scans it. The visit is done.",
   foot: "Show the code, scan it, and both sides are finished.",
   moments: [
@@ -420,14 +473,6 @@ export const ai = {
       screen: "River Apps",
       heading: "Scan the code",
       hint: "Point the camera at the QR",
-    },
-    {
-      kicker: "Done",
-      title: "Done.",
-      body: "The customer and the shop both have the visit recorded.",
-      screen: "River Apps",
-      heading: "Visit recorded",
-      hint: "Nothing left to send",
     },
   ],
 };
@@ -484,7 +529,7 @@ export const industries = {
       status: "Coming soon · Mylaundry.ph",
       title: "Laundry",
       body: "Pickups, loads, turnaround and customer updates for laundry shops, connected to River Mobile.",
-      cta: { label: "Join the early list", href: "#partner" },
+      cta: { label: "Join the early list", href: "/partner" },
       photoLabel: "Neighborhood laundry shop",
       photoSrc: "",
       photoAlt: "Laundry shop ready for pickup and delivery on River",
@@ -497,7 +542,7 @@ export const industries = {
       status: "Coming soon · Mycarwash.ph",
       title: "Carwash",
       body: "Bookings, queues and service tracking for carwashes, connected to River Mobile.",
-      cta: { label: "Join the early list", href: "#partner" },
+      cta: { label: "Join the early list", href: "/partner" },
       photoLabel: "Local carwash bay",
       photoSrc: "",
       photoAlt: "Carwash bay with queue and booking flow on River",
@@ -523,7 +568,7 @@ export const industries = {
       status: "Planned",
       title: "More local services",
       body: "River is built to bring more neighborhood businesses online over time. Run a different kind of local service? Tell us.",
-      cta: { label: "Talk to us", href: "#partner" },
+      cta: { label: "Talk to us", href: "/partner" },
       photoLabel: "Local service business",
       photoSrc: "",
       photoAlt: "Neighborhood service business going digital with River Apps",
@@ -627,7 +672,7 @@ export const products = {
   },
   barber: {
     name: "Barbers",
-    href: "#partner",
+    href: "/partner",
     status: "Coming soon",
     domain: "River Apps",
     body: "Bookings, queues and client updates for barbershops.",
@@ -635,6 +680,17 @@ export const products = {
     aiChips: ["Connected to River Mobile"],
     cta: "Join the early list",
     icon: "💈",
+  },
+  shops: {
+    name: "Retail Business",
+    href: links.shops,
+    status: "Shops.ph",
+    domain: "Shops.ph",
+    body: "Inventory, barcode sales, online orders, and services for a retail business.",
+    chips: ["Inventory", "Barcode scan", "Sales", "Online orders", "Services"],
+    aiChips: ["Connected to River Mobile"],
+    cta: "Open Shops.ph",
+    icon: "🛍️",
   },
   workspace: {
     name: "River for Business",
@@ -690,7 +746,7 @@ export const products = {
 export const howItWorks = {
   label: "How it works",
   titleLead: "Your business, online.",
-  titleAccent: "Your customers, connected.",
+  titleAccent: "Connected with your customers.",
   steps: [
     {
       num: "01",
@@ -699,6 +755,8 @@ export const howItWorks = {
       tone: "c1" as const,
       title: "Your business joins River",
       body: "Move the shop off notebooks and group chats. River Apps puts the business online.",
+      image: "/assets/how-business.png",
+      imageAlt: "A business owner checking the shop on a tablet",
     },
     {
       num: "02",
@@ -707,14 +765,8 @@ export const howItWorks = {
       tone: "c2" as const,
       title: "Customers connect via River Mobile",
       body: "Customers find the business on River Mobile and order from their phones.",
-    },
-    {
-      num: "03",
-      who: "Growth",
-      cover: "Repeat orders\ngrow.",
-      tone: "c3" as const,
-      title: "Repeat orders grow",
-      body: "Easy reorders, forecasting and insights keep customers coming back.",
+      image: "/assets/how-customers.png",
+      imageAlt: "A customer smiling at an order on her phone",
     },
   ],
 };
@@ -786,6 +838,33 @@ export const partner = {
     city: { label: "City", placeholder: "e.g. Parañaque" },
     mobile: { label: "Mobile number", placeholder: "09XX XXX XXXX" },
   },
+};
+
+export const partnerFaqs = {
+  titleLead: "Worth knowing",
+  titleAccent: "before you download.",
+  items: [
+    {
+      q: "What is River Apps?",
+      a: "River Apps is the set of apps that puts a local shop online and connects it with customers. Each app is one kind of business — water, laundry, carwash, gym, barber, or retail — and customers reach those shops from their phones.",
+    },
+    {
+      q: "Who is it for?",
+      a: "It's for the customers who already use those neighborhood shops, and for the people who run them. Customers order from the phone. The shop runs the visit in the matching app.",
+    },
+    {
+      q: "Which apps can I choose?",
+      a: "Water Station is live. Laundry Shop, Carwash & Detailing, Fitness Center, and Barbershop are on the way. Retail Business is for a retail business. River Mobile is the app customers use.",
+    },
+    {
+      q: "How do I join?",
+      a: "Open Choose Apps, pick the app for the shop, and download it. Customers download River Mobile.",
+    },
+    {
+      q: "What is River Mobile?",
+      a: "River Mobile is the customer app. The shops you already trust sit in one place. You order in a few taps, track the rider, and reorder your usual order. It's coming soon on the App Store and Google Play.",
+    },
+  ],
 };
 
 export type TimelineKind = "past" | "up" | "plan";

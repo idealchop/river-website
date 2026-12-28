@@ -1,20 +1,11 @@
 ---
-import { howItWorks, hero } from "../../content/site";
-import { ic, P_LOCK, P_SPARK, P_TRUCK } from "../../lib/icons";
-
-const d = hero.dashboard;
-const apps = hero.apps;
-const slides = apps.map((app, index) => ({
-  ...app,
-  prevId: apps[(index - 1 + apps.length) % apps.length].id,
-  nextId: apps[(index + 1) % apps.length].id,
-}));
+import { howItWorks } from "../../content/site";
 ---
 
 <section id="about">
+  <div id="river-mobile"></div>
   <div class="wrap">
     <div class="center reveal" id="how" style="margin-bottom:56px">
-      <span class="label">{howItWorks.label}</span>
       <h2>{howItWorks.titleLead}<br /><span class="grad">{howItWorks.titleAccent}</span></h2>
     </div>
     <div class="steps">
@@ -22,109 +13,43 @@ const slides = apps.map((app, index) => ({
         howItWorks.steps.map((step) => (
           <div class="glass hov step how-card reveal">
             <div class={`how-cover ${step.tone}`}>
-              <b>
-                {step.cover.split("\n").map((line, index) => (
-                  <>
-                    {index > 0 && <br />}
-                    {line}
-                  </>
-                ))}
-              </b>
+              {step.num === "02" ? (
+                <div class="how-crop">
+                  <img class="how-photo is-customer" src={step.image} alt={step.imageAlt} width="571" height="998" />
+                </div>
+              ) : (
+                <img class="how-photo" src={step.image} alt={step.imageAlt} width="1015" height="1024" />
+              )}
+              {step.num === "02" && (
+                <div class="how-send" aria-hidden="true">
+                  <svg class="how-trail" viewBox="0 0 180 70" fill="none">
+                    <path d="M6 48C38 52 62 22 98 30C124 36 142 28 168 18" stroke="rgba(255,255,255,.78)" stroke-width="2.4" stroke-dasharray="4 6" stroke-linecap="round" />
+                  </svg>
+                  <svg class="how-plane" viewBox="0 0 72 40" fill="none">
+                    <path d="M2 20 68 4 46 36 34 22 2 20Z" fill="#f6c445" />
+                    <path d="M34 22 68 4 40 24.5 34 22Z" fill="#dd9d12" />
+                    <path d="M34 22 46 36 40 24.5 34 22Z" fill="#f8dc8a" />
+                  </svg>
+                  <span class="how-emoji">😍</span>
+                </div>
+              )}
+              <div class="how-copy">
+                <span class="who">{step.who}</span>
+                <h3>
+                  {step.cover.split("\n").map((line, index) => (
+                    <>
+                      {index > 0 && <br />}
+                      {line}
+                    </>
+                  ))}
+                </h3>
+                <p>{step.body}</p>
+              </div>
               <span class="how-num" aria-hidden="true">{step.num}</span>
-            </div>
-            <div class="how-body">
-              <span class="who">{step.who}</span>
-              <h3>{step.title}</h3>
-              <p>{step.body}</p>
             </div>
           </div>
         ))
       }
-    </div>
-
-    <div class="svc-show" id="river-mobile">
-      {
-        slides.map((app, index) => (
-          <input
-            class="svc-pick"
-            type="radio"
-            name="svc-slide"
-            id={`svc-${app.id}`}
-            checked={index === 0}
-          />
-        ))
-      }
-      <div class="svc-stage">
-        {
-          slides.map((app) => (
-            <label class="svc-arrow prev" for={`svc-${app.prevId}`} data-for={app.id}>
-              <span aria-hidden="true">←</span>
-              <span class="sr">Previous business</span>
-            </label>
-          ))
-        }
-        {
-          slides.map((app) => (
-            <div class="svc-copy" data-app={app.id}>
-              <h3>{app.onlineTitle}</h3>
-              <p>{app.onlineBody}</p>
-            </div>
-          ))
-        }
-        {
-          slides.map((app) => (
-            <label class="svc-arrow next" for={`svc-${app.nextId}`} data-for={app.id}>
-              <span aria-hidden="true">→</span>
-              <span class="sr">Next business</span>
-            </label>
-          ))
-        }
-        {
-          slides.map((app) => (
-            <article class={`svc-card tone-${app.tone}`} data-app={app.id}>
-              <div class="pole-tag">{app.label} <em>online</em></div>
-              <div class="prov">
-                <div class="prov-top">
-                  <i></i><i></i><i></i>
-                  <span class="url"><Fragment set:html={ic(P_LOCK, "#666b98", 10)} />{d.url}</span>
-                </div>
-                <div class="prov-main">
-                  <div class="prov-h">
-                    <div><b>{app.greeting}</b><span>{app.greetingSub}</span></div>
-                    <span class="status live">{app.ready}</span>
-                  </div>
-                  <div class="prov-order">
-                    <div class="hd">
-                      <span class="spark" set:html={ic(P_SPARK, "#fff", 12)}></span>
-                      {app.incoming}
-                      <em class={`st ${app.orderStatusClass}`}>{app.orderStatus}</em>
-                    </div>
-                    <strong>{app.orderTitle}</strong>
-                    <span>{app.orderMeta}</span>
-                  </div>
-                  <div class="prov-rider">
-                    <span class="av b"></span>
-                    <div><b>{app.who}</b><span>{app.whoRole}</span></div>
-                    <em class={`st ${app.statusClass}`}>{app.status}</em>
-                  </div>
-                  <div class="kpis">
-                    {app.kpis.map((kpi) => (
-                      <div class="kpi">
-                        {kpi.label}
-                        <div class="bar"><b style={`width:${kpi.bar}`}></b></div>
-                      </div>
-                    ))}
-                  </div>
-                  <div class="prov-note">
-                    <Fragment set:html={ic(P_TRUCK, "#5eead4", 13)} />
-                    {app.note}
-                  </div>
-                </div>
-              </div>
-            </article>
-          ))
-        }
-      </div>
     </div>
   </div>
 </section>
