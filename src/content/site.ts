@@ -75,10 +75,10 @@ export const seo = {
   /** Full “river” lockup — schema.org Organization.logo / wide uses. */
   logoMark: "/assets/river-logo.png",
   logoMarkAlt: "River",
-  /** Wave mark on brand background — readable at tab / touch sizes. */
-  appleTouchIcon: "/assets/river-logo-icon-180.png",
-  favicon: "/assets/river-logo-icon-32.png",
-  favicon48: "/assets/river-logo-icon-48.png",
+  /** River Mobile app icon for browser tabs and home-screen shortcuts. */
+  appleTouchIcon: "/assets/river-mobile-favicon-180.png",
+  favicon: "/assets/river-mobile-favicon-32.png",
+  favicon48: "/assets/river-mobile-favicon-48.png",
   faviconIco: "/favicon.ico",
   home: {
     title: "River Apps: Take your business from offline to online",
@@ -109,6 +109,11 @@ export const seo = {
     description:
       "Tell River Apps about your shop. Inquire for free — founding partner rates are shared during onboarding.",
   },
+  riverMobile: {
+    title: "River Mobile | River Apps",
+    description:
+      "The customer side of River Apps. Households reach the local businesses they already trust, without hunting for a number.",
+  },
 };
 
 export const nav = {
@@ -118,6 +123,7 @@ export const nav = {
 };
 
 export const chooseApps = {
+  title: "choose apps for your business",
   apps: [
     {
       id: "smart-refill",
@@ -223,7 +229,7 @@ export const hero = {
       label: "I'm a customer",
       body: "Order from the local businesses you already use.",
       cta: "Meet River Mobile",
-      href: "/#river-mobile",
+      href: "/river-mobile",
       soon: false,
       icon: "/assets/icon-personal-3d.png",
     },
@@ -418,7 +424,7 @@ export const partnerLogos = {
    */
   slots: [
     { name: "River for Business", src: "", href: links.workspace },
-    { name: "River Mobile", src: "", href: "/#river-mobile" },
+    { name: "River Mobile", src: "", href: "/river-mobile" },
     { name: "Mylaundry.ph", src: "", href: links.laundry },
     { name: "Mycarwash.ph", src: "", href: links.carwash },
     { name: "MyGym.ph", src: "", href: links.gym },
@@ -579,7 +585,7 @@ export const industries = {
 export const riverMobile = {
   brandLead: "River",
   brandBadge: "Mobile",
-  eyebrowKicker: "Soon",
+  eyebrowKicker: "",
   eyebrow: "for households",
   titleLead: "Your home,",
   titleAccent: "connected",
@@ -592,16 +598,16 @@ export const riverMobile = {
     { title: "Easy reorders", body: "Your usual order, one tap away." },
   ],
   stores: [
-    { small: "Coming soon on the", name: "App Store", badge: "SOON" },
-    { small: "Coming soon on", name: "Google Play", badge: "SOON" },
+    { small: "Download on the", name: "App Store", badge: "" },
+    { small: "Get it on", name: "Google Play", badge: "" },
   ],
   floats: [
     { title: "Scan QR" },
     { title: "Rider Tracking" },
-    { title: "Order reminders", detail: "Coming soon" },
+    { title: "Order reminders", detail: "" },
   ],
-  phoneImage: "/assets/river-mobile-app.png",
-  phoneImageAlt: "River Mobile app — home services, free delivery, and AI companion",
+  phoneImage: "/assets/how-customers.png",
+  phoneImageAlt: "A customer smiling at an order on her phone",
   phone: {
     greeting: "Magandang araw!",
     name: "River Mobile",
@@ -734,7 +740,7 @@ export const products = {
   },
   mobile: {
     name: "River Mobile",
-    href: "#river-mobile",
+    href: "/river-mobile",
     status: "Launching soon",
     domain: "iOS · Android",
     body: "The app customers use to reach a business once it is online with River Apps.",

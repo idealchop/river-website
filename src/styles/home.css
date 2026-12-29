@@ -304,13 +304,17 @@ a.aud-card:focus-visible{outline:2px solid #9ee0dc;outline-offset:3px}
 .feat li::before{content:"";width:14px;height:14px;flex:0 0 14px;border-radius:50%;background:radial-gradient(circle,#7dcdc8 30%,rgba(45,212,191,.2) 32%)}
 .feat li.ai::after{content:"AI";font-size:8.5px;font-weight:800;padding:1px 5px;border-radius:4px;background:linear-gradient(135deg,#095456,#14919B);color:#fff;letter-spacing:.02em}
 .panel .ph-box{border-radius:0;border:0;border-left:1px dashed rgba(250,204,21,.25);min-height:440px}
-.rm-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
+.rm-page{padding:88px 0 110px}
+.rm-page h1{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.045em;margin:0 0 18px;line-height:1.05;color:#f4fffe}
+.rm-page .lead{margin:0;max-width:520px}
+.rm-page .stores{margin-top:22px}
+.rm-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
 .rm-eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:8px}
 .rm-eyebrow-rest{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--aqua-2)}
 .rm-eyebrow-rest b{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:linear-gradient(135deg,#0d9488,#14919B);color:#fff}
 .rm-feats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
 .rm-f{padding:20px;border-radius:18px}
-.rm-f h4{font-size:15.5px;margin:12px 0 4px;letter-spacing:-.02em}
+.rm-f h2,.rm-f h4{font-size:15.5px;margin:12px 0 4px;letter-spacing:-.02em;color:#fff;background:none;-webkit-background-clip:border-box;background-clip:border-box}
 .rm-f p{font-size:13.5px;color:var(--muted)}
 .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(45,212,191,.1);box-shadow:0 0 0 1px rgba(45,212,191,.3) inset}
 .stores{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
@@ -326,6 +330,27 @@ a.aud-card:focus-visible{outline:2px solid #9ee0dc;outline-offset:3px}
 .phone{position:relative;z-index:2;width:268px;height:550px;border-radius:46px;background:linear-gradient(180deg,#2a2c5c,#0c0d24);padding:11px;box-shadow:0 0 0 1px rgba(255,255,255,.14) inset;animation:floaty 6.5s ease-in-out infinite alternate}
 .phone.phone-real{width:340px;height:700px;padding:0;background:transparent;box-shadow:none;overflow:visible}
 .phone-shot{width:100%;height:100%;object-fit:contain;object-position:center;display:block;filter:none}
+.rm-crop{position:relative;z-index:2;width:min(440px,100%);height:620px;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 78%,transparent 100%)}
+.rm-photo{position:absolute;left:50%;top:10px;height:auto;width:108%;max-width:none;object-fit:contain;object-position:top center;display:block;transform:translateX(-50%);filter:drop-shadow(0 28px 40px rgba(0,0,0,.38))}
+.rm-send{position:absolute;inset:0;z-index:3;pointer-events:none}
+.rm-trail{position:absolute;left:2%;top:9%;width:22%;height:auto;overflow:visible}
+.rm-trail path{animation:rmTrailDash 1.4s linear infinite}
+.rm-plane{position:absolute;left:6%;top:8%;width:64px;height:auto;filter:drop-shadow(0 8px 10px rgba(8,6,28,.28));transform-origin:70% 50%;animation:rmPlaneFly 3.2s ease-in-out infinite}
+@keyframes rmPlaneFly{0%,100%{transform:translate(0,0) rotate(-18deg)}50%{transform:translate(14px,-10px) rotate(-8deg)}}
+@keyframes rmTrailDash{to{stroke-dashoffset:-20}}
+.rm-burst{position:absolute;right:3%;top:2%;width:148px;height:148px;pointer-events:none}
+.rm-emoji,.rm-spark,.rm-pop{position:absolute;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;filter:drop-shadow(0 10px 16px rgba(8,6,28,.4))}
+.rm-emoji{left:36px;top:38px;font-size:72px;animation:rmEmojiBob 2.4s ease-in-out infinite}
+.rm-spark{font-size:28px;animation:rmSpark 1.6s ease-in-out infinite}
+.rm-spark-a{left:4px;top:22px}
+.rm-spark-b{right:2px;top:6px;font-size:22px;animation-delay:.45s}
+.rm-pop{font-size:26px;animation:rmPop 2.5s ease-in-out infinite}
+.rm-pop-a{left:0;bottom:14px}
+.rm-pop-b{right:2px;bottom:28px;font-size:22px;animation-delay:.65s}
+@keyframes rmEmojiBob{0%,100%{transform:translateY(0) rotate(-12deg) scale(1)}50%{transform:translateY(-12px) rotate(10deg) scale(1.1)}}
+@keyframes rmSpark{0%,100%{transform:scale(.85) rotate(-8deg);opacity:.7}50%{transform:scale(1.25) rotate(16deg);opacity:1}}
+@keyframes rmPop{0%,100%{transform:translateY(4px) scale(.9);opacity:.75}50%{transform:translateY(-12px) scale(1.15);opacity:1}}
+@media (prefers-reduced-motion:reduce){.rm-emoji,.rm-spark,.rm-pop,.rm-plane,.rm-trail path{animation:none}.rm-plane{transform:rotate(-18deg)}}
 /* Floating callouts in this section: crisp pills, no muddy drop/glow */
 .rm-vis .tag{box-shadow:0 0 0 1px rgba(255,255,255,.16) inset}
 .rm-vis .tag.aq{box-shadow:0 0 0 1px rgba(255,255,255,.18) inset}
@@ -493,8 +518,16 @@ a.aud-card:focus-visible{outline:2px solid #9ee0dc;outline-offset:3px}
  .ai-ui .pill{display:none}
  .glance{grid-template-columns:1fr 1fr}
  .feat,.mods{grid-template-columns:1fr 1fr}.fields{grid-template-columns:1fr}
+ .rm-page{padding:64px 0 80px}
  .rm-feats{grid-template-columns:1fr 1fr}.rm-f{padding:16px}
- .rm-vis{height:560px}.rm-vis .halo,.rm-vis .ring{width:400px;height:400px}.rm-vis .ring.b{width:300px;height:300px}.phone{width:236px;height:486px}.phone.phone-real{width:280px;height:576px}
+ .rm-vis{height:560px}.rm-vis .halo,.rm-vis .ring{width:400px;height:400px}.rm-vis .ring.b{width:300px;height:300px}.phone{width:236px;height:486px}.phone.phone-real{width:280px;height:576px}.rm-crop{width:min(340px,100%);height:500px}
+ .rm-photo{top:8px;width:112%}
+ .rm-plane{width:46px;left:3%;top:6%}
+ .rm-burst{right:1%;top:1%;width:118px;height:118px}
+ .rm-emoji{left:28px;top:30px;font-size:56px}
+ .rm-spark{font-size:22px}
+ .rm-pop{font-size:20px}
+ .rm-trail{left:0;top:11%;width:28%}
  .partner-box{padding:32px 20px}.form{padding:22px}.card-pad{padding:26px}
  .faq summary{min-height:64px;padding:16px 18px}
  .faq p{padding:0 18px 18px;font-size:14.5px}
