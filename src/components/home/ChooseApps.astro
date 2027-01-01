@@ -89,20 +89,20 @@ const cards = [
                     <p>{app.use}</p>
                     <div class="pick-actions">
                       <div class="store-row">
-                        <span class="store-dl">
+                        <a class="store-dl" href={app.href} target={app.external ? "_blank" : undefined} rel={app.external ? "noreferrer" : undefined} tabindex={app.clone ? -1 : undefined}>
                           <Fragment set:html={APPLE} />
                           <span>
                             <small>Download on the</small>
                             <b>App Store</b>
                           </span>
-                        </span>
-                        <span class="store-dl">
+                        </a>
+                        <a class="store-dl" href={app.href} target={app.external ? "_blank" : undefined} rel={app.external ? "noreferrer" : undefined} tabindex={app.clone ? -1 : undefined}>
                           <Fragment set:html={PLAY} />
                           <span>
                             <small>Get it on</small>
                             <b>Google Play</b>
                           </span>
-                        </span>
+                        </a>
                       </div>
                     </div>
                   </div>

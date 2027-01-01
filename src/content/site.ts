@@ -28,7 +28,7 @@
  * Confirm before launch. app.riverph.com is already the product workspace;
  * this default assumes the marketing site lives on the apex domain.
  */
-export const siteUrl = "https://riverph.com";
+export const siteUrl = "https://myriver.ph";
 
 export const company = {
   brand: "River Apps",
@@ -55,12 +55,14 @@ export const company = {
 };
 
 export const links = {
-  smartRefill: "https://smartrefill.io",
-  workspace: "https://app.riverph.com",
-  laundry: "https://mylaundry.ph",
-  carwash: "https://mycarwash.ph",
-  gym: "https://mygym.ph",
-  shops: "https://shops-ph--shopsph.asia-southeast1.hosted.app",
+  smartRefill: "https://app.smartrefill.io",
+  workspace: "https://app.myriver.ph",
+  laundry: "https://laundry.myriver.ph",
+  carwash: "https://carwash.myriver.ph",
+  gym: "https://fitness.myriver.ph",
+  shops: "https://stores.myriver.ph",
+  barber: "https://barbershop.myriver.ph",
+  mobile: "https://app.myriver.ph",
 };
 
 export const seo = {
@@ -166,7 +168,7 @@ export const chooseApps = {
       product: "barber" as const,
       name: "Barbershop",
       icon: "/assets/logo-barber.png",
-      href: "/partner",
+      href: links.barber,
       cta: "Join the early list",
       use: "A barbershop uses it for bookings, queues, and client updates.",
     },
@@ -200,7 +202,7 @@ export const footer = {
         { label: "Laundry Shop", href: links.laundry },
         { label: "Carwash & Detailing", href: links.carwash },
         { label: "Fitness Center", href: links.gym },
-        { label: "Barbershop", href: "/partner" },
+        { label: "Barbershop", href: links.barber },
         { label: "Retail Business", href: links.shops },
       ],
     },
@@ -229,7 +231,7 @@ export const hero = {
       label: "I'm a customer",
       body: "Order from the local businesses you already use.",
       cta: "Meet River Mobile",
-      href: "/river-mobile",
+      href: links.mobile,
       soon: false,
       icon: "/assets/icon-personal-3d.png",
     },
@@ -424,7 +426,7 @@ export const partnerLogos = {
    */
   slots: [
     { name: "River for Business", src: "", href: links.workspace },
-    { name: "River Mobile", src: "", href: "/river-mobile" },
+    { name: "River Mobile", src: "", href: links.mobile },
     { name: "Mylaundry.ph", src: "", href: links.laundry },
     { name: "Mycarwash.ph", src: "", href: links.carwash },
     { name: "MyGym.ph", src: "", href: links.gym },
@@ -535,7 +537,7 @@ export const industries = {
       status: "Coming soon · Mylaundry.ph",
       title: "Laundry",
       body: "Pickups, loads, turnaround and customer updates for laundry shops, connected to River Mobile.",
-      cta: { label: "Join the early list", href: "/partner" },
+      cta: { label: "Join the early list", href: links.laundry },
       photoLabel: "Neighborhood laundry shop",
       photoSrc: "",
       photoAlt: "Laundry shop ready for pickup and delivery on River",
@@ -548,7 +550,7 @@ export const industries = {
       status: "Coming soon · Mycarwash.ph",
       title: "Carwash",
       body: "Bookings, queues and service tracking for carwashes, connected to River Mobile.",
-      cta: { label: "Join the early list", href: "/partner" },
+      cta: { label: "Join the early list", href: links.carwash },
       photoLabel: "Local carwash bay",
       photoSrc: "",
       photoAlt: "Carwash bay with queue and booking flow on River",
@@ -678,7 +680,7 @@ export const products = {
   },
   barber: {
     name: "Barbers",
-    href: "/partner",
+    href: links.barber,
     status: "Coming soon",
     domain: "River Apps",
     body: "Bookings, queues and client updates for barbershops.",
@@ -740,7 +742,7 @@ export const products = {
   },
   mobile: {
     name: "River Mobile",
-    href: "/river-mobile",
+    href: links.mobile,
     status: "Launching soon",
     domain: "iOS · Android",
     body: "The app customers use to reach a business once it is online with River Apps.",

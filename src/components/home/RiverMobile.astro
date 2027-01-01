@@ -1,5 +1,5 @@
 ---
-import { riverMobile } from "../../content/site";
+import { links, riverMobile } from "../../content/site";
 import { APPLE, PLAY } from "../../lib/icons";
 ---
 
@@ -9,8 +9,8 @@ import { APPLE, PLAY } from "../../lib/icons";
       <h1>{riverMobile.titleLead} <span class="grad">{riverMobile.titleAccent}</span> {riverMobile.titleAfter}</h1>
       <p class="lead">{riverMobile.lead}</p>
       <div class="stores">
-        <span class="store"><Fragment set:html={APPLE} /><span><small>{riverMobile.stores[0].small}</small><b>{riverMobile.stores[0].name}</b></span></span>
-        <span class="store"><Fragment set:html={PLAY} /><span><small>{riverMobile.stores[1].small}</small><b>{riverMobile.stores[1].name}</b></span></span>
+        <a class="store" href={links.mobile} rel="noreferrer"><Fragment set:html={APPLE} /><span><small>{riverMobile.stores[0].small}</small><b>{riverMobile.stores[0].name}</b></span></a>
+        <a class="store" href={links.mobile} rel="noreferrer"><Fragment set:html={PLAY} /><span><small>{riverMobile.stores[1].small}</small><b>{riverMobile.stores[1].name}</b></span></a>
       </div>
     </div>
     <div class="rm-vis reveal">
