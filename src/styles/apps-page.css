@@ -1,8 +1,9 @@
 @import "./base.css";
 
 .apps-page{position:relative;padding:130px 0;overflow:visible}
+@supports (overflow:clip){.apps-page{overflow-x:clip}}
 .apps-page .wrap{max-width:1280px;position:relative;z-index:1}
-.apps-page .aurora{position:absolute;inset:-10% -10% auto;height:720px;z-index:-1;pointer-events:none;filter:blur(40px);
+.apps-page .aurora{position:absolute;inset:-10% 0 auto;height:720px;z-index:-1;pointer-events:none;filter:blur(40px);
  background:radial-gradient(40% 35% at 50% 0%,rgba(13,115,119,.45),transparent 70%),radial-gradient(28% 28% at 80% 20%,rgba(45,212,191,.18),transparent 70%)}
 .apps-page .center{margin-bottom:52px}
 .apps-layout{display:flex;justify-content:center;--card-w:820px}
