@@ -1,7 +1,7 @@
 ---
 import "../../styles/apps-page.css";
 import { chooseApps, products } from "../../content/site";
-import { APPLE, PLAY } from "../../lib/icons";
+import { APPLE, PLAY, P_LINK, ic } from "../../lib/icons";
 import { isExternal } from "../../lib/links";
 
 const productByKey = {
@@ -14,10 +14,10 @@ const productByKey = {
 };
 
 const logoBgById: Record<string, string> = {
-  "smart-refill": "#68c4d5",
+  "smart-refill": "#1053a1",
   laundry: "#3a2444",
   carwash: "#6f839b",
-  gym: "#d7eef8",
+  gym: "#1c1c1e",
   barber: "#5a1520",
   shops: "#6d3011",
 };
@@ -73,8 +73,10 @@ const cards = [
                         target={app.external ? "_blank" : undefined}
                         rel={app.external ? "noreferrer" : undefined}
                         tabindex={app.clone ? -1 : undefined}
+                        aria-label={app.name}
                       >
-                        {app.name}
+                        <span>{app.name}</span>
+                        <span class="pick-link" aria-hidden="true" set:html={ic(P_LINK, "currentColor", 15)} />
                       </a>
                     </h3>
                   </div>

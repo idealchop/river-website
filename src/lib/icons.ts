@@ -26,6 +26,8 @@ export const P_BELL = '<path d="M6 16V11a6 6 0 1112 0v5l2 2H4zM10 21h4"/>';
 export const P_CHECK = '<path d="M5 12l4 4 10-10"/>';
 export const P_LOCK = '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>';
 export const P_SEARCH = '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/>';
+export const P_LINK =
+  '<path d="M10 13a5 5 0 007.07 0l1.41-1.41a5 5 0 00-7.07-7.07L10 5.93"/><path d="M14 11a5 5 0 00-7.07 0L5.5 12.43a5 5 0 007.07 7.07L14 18.07"/>';
 
 export const QR_SVG =
   '<svg viewBox="0 0 21 21" width="100%" height="100%" shape-rendering="crispEdges"><path fill="#0b0c24" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zM15 1v5h5V1zM16 2h3v3h-3zM0 14h7v7H0zM1 15v5h5v-5zM2 16h3v3H2zM8 0h1v2H8zM10 1h2v1h-2zM9 3h2v2H9zM12 3h1v3h-1zM8 6h1v2H8zM10 7h3v1h-3zM0 8h2v1H0zM3 8h3v1H3zM14 8h2v2h-2zM17 8h4v1h-4zM8 9h2v2H8zM11 9h2v3h-2zM2 10h3v1H2zM18 10h2v2h-2zM0 11h1v2H0zM6 10h1v3H6zM14 11h3v1h-3zM3 12h2v1H3zM8 12h2v1H8zM13 13h2v2h-2zM16 13h5v1h-5zM8 14h1v3H8zM10 14h2v1h-2zM17 15h2v2h-2zM10 16h3v1h-3zM14 16h2v3h-2zM20 16h1v5h-1zM8 18h2v3H8zM11 18h2v1h-2zM17 18h2v1h-2zM11 20h5v1h-5z"/></svg>';

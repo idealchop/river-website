@@ -65,6 +65,16 @@ export const links = {
   mobile: "https://app.myriver.ph",
 };
 
+/** Live install pages on the production app domains. */
+export const installLinks = {
+  smartRefill: "https://wrstation.myriver.ph",
+  laundry: "https://laundry.myriver.ph/settings/install",
+  carwash: "https://carwash.myriver.ph/settings/install",
+  gym: "https://fitness.myriver.ph/settings/install",
+  barber: "https://barbershop.myriver.ph/settings/install",
+  shops: "https://stores.myriver.ph/settings/install",
+};
+
 export const seo = {
   siteName: "River Apps",
   themeColor: "#0D7377",
@@ -132,7 +142,7 @@ export const chooseApps = {
       product: "smartRefill" as const,
       name: "Water Station",
       icon: "/assets/logo-smart-refill.png",
-      href: links.smartRefill,
+      href: installLinks.smartRefill,
       cta: "Open smartrefill.io",
       use: "A water business uses it for orders, deliveries, riders, inventory, and water quality / TDS.",
     },
@@ -141,7 +151,7 @@ export const chooseApps = {
       product: "laundry" as const,
       name: "Laundry Shop",
       icon: "/assets/logo-laundry.png",
-      href: links.laundry,
+      href: installLinks.laundry,
       cta: "Open mylaundry.ph",
       use: "A laundry shop uses it for pickup & delivery, load tracking, and customer updates.",
     },
@@ -150,7 +160,7 @@ export const chooseApps = {
       product: "carwash" as const,
       name: "Carwash & Detailing",
       icon: "/assets/logo-carwash.png",
-      href: links.carwash,
+      href: installLinks.carwash,
       cta: "Open mycarwash.ph",
       use: "A carwash uses it for bookings, queues, and service tracking.",
     },
@@ -159,7 +169,7 @@ export const chooseApps = {
       product: "gym" as const,
       name: "Fitness Center",
       icon: "/assets/logo-gym.png",
-      href: links.gym,
+      href: installLinks.gym,
       cta: "Open mygym.ph",
       use: "A gym uses it for memberships, check-ins, and class schedules.",
     },
@@ -168,7 +178,7 @@ export const chooseApps = {
       product: "barber" as const,
       name: "Barbershop",
       icon: "/assets/logo-barber.png",
-      href: links.barber,
+      href: installLinks.barber,
       cta: "Join the early list",
       use: "A barbershop uses it for bookings, queues, and client updates.",
     },
@@ -177,7 +187,7 @@ export const chooseApps = {
       product: "shops" as const,
       name: "Retail Business",
       icon: "/assets/logo-shops.png",
-      href: links.shops,
+      href: installLinks.shops,
       cta: "Open Shops.ph",
       use: "A retail business uses it for inventory, barcode sales, online orders, and services.",
     },
