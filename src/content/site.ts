@@ -55,7 +55,7 @@ export const company = {
 };
 
 export const links = {
-  smartRefill: "https://app.smartrefill.io",
+  smartRefill: "https://wrstation.myriver.ph",
   workspace: "https://app.myriver.ph",
   laundry: "https://laundry.myriver.ph",
   carwash: "https://carwash.myriver.ph",
